@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Prism compared with yt-dlp, 4K Video Downloader, HandBrake and Buzz
+    </title>
+    <meta
+      name="description"
+      content="How Prism, an open-source Windows media downloader, converter and transcriber, compares with yt-dlp, Parabolic, 4K Video Downloader, HandBrake and Buzz, and when to pick each."
+    />
+    <link
+      rel="canonical"
+      href="https://clivingston33.github.io/prism/compare.html"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="./"><span class="logo"></span>Prism</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="compare.html" aria-current="page">Compare</a>
+      <a
+        class="gh"
+        href="https://github.com/clivingston33/prism"
+        aria-label="Star Prism on GitHub"
+        ><span class="swap"
+          ><span class="mark"></span><span class="icon star"></span
+          ><span class="icon star spark"></span></span
+        ><span data-stars></span
+      ></a>
+    </header>
+
+    <main class="wrap text">
+      <h1>Prism and the alternatives</h1>
+      <p>
+        Prism does what several tools do separately: a downloader, a remuxer, a
+        converter and a transcriber. Each of those has good options of its own,
+        and the right one depends on the job. This page says plainly where Prism
+        fits and where another tool is the better choice.
+      </p>
+
+      <h2>In one table</h2>
+      <div class="table">
+        <table>
+          <tr>
+            <th>Project</th>
+            <th>Centres on</th>
+            <th>Pick it when</th>
+          </tr>
+          <tr>
+            <td><b>Prism</b></td>
+            <td>
+              Downloading, remuxing, converting and transcribing in one Windows
+              app
+            </td>
+            <td>
+              You want the whole path from link to finished file, or transcript,
+              in one place, locally and without the command line
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a></td>
+            <td>Downloading from the command line</td>
+            <td>
+              You are at home in a terminal, want every option, or are
+              scripting. Prism runs it underneath.
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/NickvisionApps/Parabolic"
+                >Parabolic</a
+              >
+            </td>
+            <td>A simple open-source front end for yt-dlp</td>
+            <td>
+              You only download, and want a small app, on Linux as well as
+              Windows
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://www.4kdownload.com">4K Video Downloader</a>
+            </td>
+            <td>Downloading, as a commercial app with a free tier</td>
+            <td>You want a paid, supported downloader, or need macOS</td>
+          </tr>
+          <tr>
+            <td><a href="https://handbrake.fr">HandBrake</a></td>
+            <td>Re-encoding video</td>
+            <td>
+              Conversion is the whole job and you want fine control: filters,
+              presets and detailed encoder settings
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/chidiwilliams/buzz">Buzz</a></td>
+            <td>Offline transcription with Whisper</td>
+            <td>Transcription is all you need, or you are on macOS or Linux</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>What Prism does differently</h2>
+      <ul>
+        <li>
+          <b>One app from link to file.</b> Download, remux, convert, transcribe
+          and find it again later, without moving files between tools.
+        </li>
+        <li>
+          <b>Lossless by default.</b> Downloads keep the source streams where
+          they can, and remuxing copies them. Re-encoding happens only when you
+          choose Convert.
+        </li>
+        <li>
+          <b>Honest about formats.</b> It reports what the source really has,
+          and checks disk space, conflicts and quality limits before it starts.
+        </li>
+        <li>
+          <b>Track control.</b> Pick audio languages and subtitles, keep default
+          and forced captions, embed them or save them beside the file.
+        </li>
+        <li>
+          <b>Transcription built in.</b> Whisper runs on your CPU or NVIDIA GPU,
+          and a transcript’s text is searchable in the Library.
+        </li>
+        <li>
+          <b>Nothing to pay and nothing sent.</b> No account, no ads, no
+          telemetry, MIT licensed.
+        </li>
+      </ul>
+
+      <h2>Where the others are ahead</h2>
+      <p>Prism is new. Be aware of what it does not have yet:</p>
+      <ul>
+        <li>
+          <b>Windows only.</b> No macOS, Linux or ARM builds in the alpha.
+        </li>
+        <li><b>Not code-signed</b>, so Windows warns before it runs.</li>
+        <li>
+          <b>Fewer encoder controls than HandBrake.</b> No filters or device
+          preset library.
+        </li>
+        <li>
+          <b>GPU transcription is NVIDIA only.</b> Other GPUs transcribe on the
+          CPU.
+        </li>
+        <li>
+          <b>A young project</b> with one developer, where the others have years
+          of use behind them.
+        </li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p>Prism is free and open source under the MIT license.</p>
+      <div class="buttons">
+        <a class="button slide" href="download.html"
+          ><span class="icon down"></span>Download<span
+            class="icon arrow"
+          ></span
+        ></a>
+        <a class="button quiet" href="docs.html">Read the Docs</a>
+      </div>
+      <p class="note">
+        Descriptions of other projects are our own short summaries. If one is
+        wrong or out of date,
+        <a href="https://github.com/clivingston33/prism/issues">tell us</a> and
+        we will fix it.
+      </p>
+    </main>
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="brand" href="./"><span class="logo"></span>Prism</a>
+          <p>
+            A private Windows workspace for downloading, shaping, organizing and
+            transcribing media.
+          </p>
+        </div>
+        <div>
+          <b>Prism</b>
+          <a href="download.html">Download</a>
+          <a href="docs.html">Docs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="compare.html">Compare</a>
+        </div>
+        <div>
+          <b>Guides</b>
+          <a href="docs.html#downloading">Downloading</a>
+          <a href="docs.html#media-tools">Remux and convert</a>
+          <a href="docs.html#transcription">Transcription</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/clivingston33/prism">Source on GitHub</a>
+          <a href="https://github.com/clivingston33/prism/releases">Releases</a>
+          <a href="https://github.com/clivingston33/prism/issues"
+            >Report a problem</a
+          >
+          <a href="https://github.com/clivingston33/prism/blob/main/LICENSE"
+            >License</a
+          >
+        </div>
+      </div>
+      <p class="legal">
+        <span>© 2024–2026 clivingston33</span
+        ><span>Free software under the MIT license</span>
+      </p>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

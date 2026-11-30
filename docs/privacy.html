@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Prism</title>
+    <meta
+      name="description"
+      content="What Prism stores on your PC, and what it sends over the internet."
+    />
+    <link
+      rel="canonical"
+      href="https://clivingston33.github.io/prism/privacy.html"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="./"><span class="logo"></span>Prism</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="compare.html">Compare</a>
+      <a
+        class="gh"
+        href="https://github.com/clivingston33/prism"
+        aria-label="Star Prism on GitHub"
+        ><span class="swap"
+          ><span class="mark"></span><span class="icon star"></span
+          ><span class="icon star spark"></span></span
+        ><span data-stars></span
+      ></a>
+    </header>
+
+    <main class="wrap text">
+      <h1>Privacy</h1>
+      <p>
+        Prism is an app on your own PC. There is no Prism account and no Prism
+        service: the people who make it never see what you download, convert or
+        transcribe. It has no analytics, no telemetry and no cloud
+        transcription.
+      </p>
+
+      <h2>What is stored, and where</h2>
+      <p>
+        Settings, download history, local file paths, thumbnail cache files and
+        transcript details are kept in your Windows user’s application-data
+        folder, <code>%APPDATA%\Prism</code>. Whisper models are kept there too,
+        so they survive upgrades. Downloads and transcripts are written where
+        you choose. Uninstalling Prism leaves all of it in place.
+      </p>
+      <p>
+        Prism may keep a transcript’s text in its history so the transcript view
+        and Library search can show it. It never uploads it.
+      </p>
+
+      <h2>What Prism sends</h2>
+      <p>Prism talks to the internet only for these:</p>
+      <div class="table">
+        <table>
+          <tr>
+            <th>Destination</th>
+            <th>For</th>
+            <th>What it is sent</th>
+          </tr>
+          <tr>
+            <td>The site you download from</td>
+            <td>
+              Reading a link’s details, downloading media, subtitles and
+              thumbnails
+            </td>
+            <td>
+              The link, and what yt-dlp or the site needs to serve it; your
+              cookies for that site, if you turned them on
+            </td>
+          </tr>
+          <tr>
+            <td>GitHub</td>
+            <td>
+              Checking for and downloading Prism updates, yt-dlp’s weekly
+              update, and the NVIDIA GPU runtime for Whisper when you install it
+            </td>
+            <td>An ordinary request for the release files</td>
+          </tr>
+          <tr>
+            <td>Hugging Face</td>
+            <td>Whisper models, when you install them</td>
+            <td>An ordinary request for the model file</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Like any request, these show the destination your IP address. Whether a
+        site accepts a request, and how it limits them, is up to the site.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Cookies are off by default. When Settings → Cookies is set to Firefox or
+        a cookies.txt file, yt-dlp reads them on your PC and sends them only to
+        the site being downloaded from. Prism stores the path of a cookies file,
+        never cookie values.
+      </p>
+
+      <h2>Transcription</h2>
+      <p>
+        Whisper runs on your CPU or GPU. The audio you transcribe, and the text
+        that comes out, never leave your PC.
+      </p>
+
+      <h2>Logs</h2>
+      <p>
+        Prism’s logs are kept short on purpose. They must not contain cookies,
+        authorization headers, API keys, transcript text or full links. Error
+        messages from the tools can still mention a file or a site, so read a
+        log before posting it publicly, and remove anything private.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        It is hosted by GitHub Pages and loads its fonts from Google Fonts, so
+        both see your address when you visit. It sets no cookies. Its one script
+        asks GitHub how many stars the project has.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Open an issue on
+        <a href="https://github.com/clivingston33/prism/issues">GitHub</a>.
+      </p>
+    </main>
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="brand" href="./"><span class="logo"></span>Prism</a>
+          <p>
+            A private Windows workspace for downloading, shaping, organizing and
+            transcribing media.
+          </p>
+        </div>
+        <div>
+          <b>Prism</b>
+          <a href="download.html">Download</a>
+          <a href="docs.html">Docs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="compare.html">Compare</a>
+        </div>
+        <div>
+          <b>Guides</b>
+          <a href="docs.html#downloading">Downloading</a>
+          <a href="docs.html#media-tools">Remux and convert</a>
+          <a href="docs.html#transcription">Transcription</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/clivingston33/prism">Source on GitHub</a>
+          <a href="https://github.com/clivingston33/prism/releases">Releases</a>
+          <a href="https://github.com/clivingston33/prism/issues"
+            >Report a problem</a
+          >
+          <a href="https://github.com/clivingston33/prism/blob/main/LICENSE"
+            >License</a
+          >
+        </div>
+      </div>
+      <p class="legal">
+        <span>© 2024–2026 clivingston33</span
+        ><span>Free software under the MIT license</span>
+      </p>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

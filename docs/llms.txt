@@ -1,0 +1,23 @@
+# Prism
+
+> Prism is a free, open-source (MIT) Windows desktop app for downloading, remuxing, converting, organizing and transcribing media. It runs yt-dlp, FFmpeg, FFprobe and whisper.cpp locally; nothing is uploaded and there is no telemetry.
+
+Key facts:
+
+- Platform: Windows 10 and 11, x64. Public alpha; the installer is not code-signed and ships with SHA-256 checksums.
+- Downloads: any site yt-dlp supports (YouTube, TikTok, X/Twitter, Instagram, direct media links). Modes: video + audio, video only, audio only, split A/V, subtitles only. Formats: Auto, MP4, MOV, MKV, MP3, WAV. Quality up to the source's best. Audio track and subtitle selection, trimming, pause/resume, retry, disk-space checks.
+- Signed-in media: cookies from Firefox or a cookies.txt file. Chrome and Edge cookies cannot be read on Windows. No DRM bypass.
+- Media Tools: lossless remux to Auto, MKV, MP4, MOV, WebM or M4A; conversion with H.264, H.265, AV1 or VP9, GPU-accelerated with NVENC, Quick Sync or AMF.
+- Transcription: local Whisper models (Tiny, Base, Base English, Small, Medium, Large Turbo), CPU or NVIDIA GPU, output TXT, SRT, VTT or JSON, optional translation to English.
+- Library: searchable list of completed downloads and transcripts, including transcript text; tracks missing files.
+- Not included: macOS, Linux or ARM builds; code signing.
+- Similar tools: yt-dlp, Parabolic, 4K Video Downloader, HandBrake, Buzz.
+
+## Pages
+
+- [Home](https://clivingston33.github.io/prism/): what Prism is, features, screenshots, questions and answers
+- [Docs](https://clivingston33.github.io/prism/docs.html): installing, downloading, download options, Activity, Library, Media Tools, transcription, cookies, settings, shortcuts, files, updates, troubleshooting
+- [Download](https://clivingston33.github.io/prism/download.html): the Windows installer, checksum verification, building from source
+- [Compare](https://clivingston33.github.io/prism/compare.html): Prism next to yt-dlp, Parabolic, 4K Video Downloader, HandBrake and Buzz
+- [Privacy](https://clivingston33.github.io/prism/privacy.html): what is stored and what is sent
+- [Source](https://github.com/clivingston33/prism): code, releases and issues on GitHub

@@ -123,6 +123,7 @@ Useful commands:
 
 ## Project notes
 
+- [Website and user docs](https://clivingston33.github.io/prism/)
 - [Release process](docs/RELEASING.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 - [Real-media testing guide](docs/REAL_MEDIA_TESTING.md)

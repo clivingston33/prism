@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Prism Docs: download, remux, convert and transcribe media on Windows
+    </title>
+    <meta
+      name="description"
+      content="How to install Prism, download media with yt-dlp, choose formats, tracks and subtitles, remux and convert with FFmpeg, transcribe with local Whisper models, and fix common problems."
+    />
+    <link
+      rel="canonical"
+      href="https://clivingston33.github.io/prism/docs.html"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="./"><span class="logo"></span>Prism</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="compare.html">Compare</a>
+      <a
+        class="gh"
+        href="https://github.com/clivingston33/prism"
+        aria-label="Star Prism on GitHub"
+        ><span class="swap"
+          ><span class="mark"></span><span class="icon star"></span
+          ><span class="icon star spark"></span></span
+        ><span data-stars></span
+      ></a>
+    </header>
+    <div class="page wrap">
+      <nav class="side" aria-label="Sections">
+        <p>Getting Started</p>
+        <a href="#how">How Prism works</a>
+        <a href="#install">Install</a>
+        <a href="#first-run">First run</a>
+        <p>Using Prism</p>
+        <a href="#downloading">Downloading</a>
+        <a href="#options">Download options</a>
+        <a href="#activity">Activity</a>
+        <a href="#library">Library</a>
+        <a href="#media-tools">Media Tools</a>
+        <a href="#transcription">Transcription</a>
+        <a href="#cookies">Signed-in media</a>
+        <p>Reference</p>
+        <a href="#settings">Settings</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#files">Where files live</a>
+        <a href="#updates">Updates</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+
+      <main>
+        <section id="how">
+          <h1>How Prism works</h1>
+          <p>
+            Prism is a Windows app with a page for each job. It drives
+            <b>yt-dlp</b> to download, <b>FFmpeg</b> and <b>FFprobe</b> to
+            inspect, remux and convert, and <b>whisper.cpp</b> to transcribe.
+            All four ship inside the installer and run on your PC; nothing is
+            uploaded.
+          </p>
+          <img
+            class="shot"
+            src="images/download.png"
+            alt="The Download page, with the sidebar of pages on the left"
+          />
+          <p>The sidebar holds the pages:</p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Page</th>
+                <th>What it does</th>
+              </tr>
+              <tr>
+                <td><a href="#downloading">Download</a></td>
+                <td>Paste one or more links and add them to the queue.</td>
+              </tr>
+              <tr>
+                <td><a href="#activity">Activity</a></td>
+                <td>
+                  The queue and its history: progress, pause, resume, retry and
+                  diagnostics.
+                </td>
+              </tr>
+              <tr>
+                <td><a href="#library">Library</a></td>
+                <td>Every completed download and transcript, searchable.</td>
+              </tr>
+              <tr>
+                <td><a href="#transcription">Transcript</a></td>
+                <td>
+                  Turn speech in a video or audio file into text or subtitles.
+                </td>
+              </tr>
+              <tr>
+                <td><a href="#media-tools">Media Tools</a></td>
+                <td>Remux or convert files in batches.</td>
+              </tr>
+              <tr>
+                <td><a href="#settings">Settings</a></td>
+                <td>
+                  Defaults for every page, performance, cookies and updates.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section id="install">
+          <h2>Install</h2>
+          <p>
+            Prism runs on Windows 10 and 11, x64. Get the installer from the
+            <a href="download.html">download page</a>:
+            <code>Prism-Setup-….exe</code>, with
+            <code>SHA256SUMS-windows.txt</code> beside it.
+          </p>
+          <ol>
+            <li>
+              Check the installer against the checksum file. In PowerShell:
+              <code>Get-FileHash .\Prism-Setup-*.exe</code>, then compare the
+              hash with the line for that file.
+            </li>
+            <li>
+              Run the installer. It asks where to install; the default is fine.
+            </li>
+            <li>
+              On “Windows protected your PC”, choose <b>More info</b>, then
+              <b>Run anyway</b>. The alpha is not code-signed, so SmartScreen
+              does not know it yet.
+            </li>
+          </ol>
+          <p class="note">
+            Prism is a public alpha. Keep media you can’t replace backed up on
+            its own, and read the
+            <a
+              href="https://github.com/clivingston33/prism/blob/main/docs/KNOWN_LIMITATIONS.md"
+              >known limitations</a
+            >.
+          </p>
+        </section>
+
+        <section id="first-run">
+          <h2>First run</h2>
+          <p>
+            There is no account and no setup screen. A few things are worth a
+            look in Settings first:
+          </p>
+          <ul>
+            <li>
+              <b>Download location</b> is your Downloads folder. Change it under
+              Settings → Downloads.
+            </li>
+            <li>
+              <b>Optimize for this device</b>, under Settings → Performance,
+              sets simultaneous downloads and fragments for your CPU, memory and
+              GPU.
+            </li>
+            <li>
+              <b>Theme</b> follows Windows. Pick Dark or Light under Settings →
+              Application.
+            </li>
+            <li>
+              To transcribe, install a Whisper model on the Transcript page.
+              <b>Base</b> is a good start.
+            </li>
+          </ul>
+        </section>
+
+        <section id="downloading">
+          <h2>Downloading</h2>
+          <p>
+            Paste a link on the Download page and press <b>Add to Queue</b>, or
+            <b>Enter</b>. Paste several links at once, one per line, and each
+            becomes its own job. Prism follows yt-dlp, so YouTube, TikTok,
+            X/Twitter, Instagram, direct media links and
+            <a
+              href="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md"
+              >many other sites</a
+            >
+            work.
+          </p>
+          <ul>
+            <li>
+              <b>Ctrl+V</b> anywhere on the page pastes a link from the
+              clipboard.
+            </li>
+            <li>
+              With <b>Watch clipboard for links</b> on, a link already on the
+              clipboard shows <b>Paste from Clipboard</b> while the Download
+              page is open. Nothing is read in the background.
+            </li>
+            <li>
+              Dragging a link from a browser onto the window opens it on the
+              Download page.
+            </li>
+          </ul>
+          <p>
+            A plain file link, or a file host that serves one file, downloads
+            over several connections at once and can be paused and resumed. If a
+            page has no media yt-dlp can read, Prism looks for a direct media
+            file on it instead.
+          </p>
+          <p>
+            Before a download starts, Prism checks there is room on the disk.
+            Files are written to a temporary folder first and moved into place
+            when they are done, so a cancelled job leaves nothing half-finished
+            in your folder.
+          </p>
+        </section>
+
+        <section id="options">
+          <h2>Download options</h2>
+          <p>
+            Open a link’s options before queuing it to choose what you get.
+            Unchanged options use the defaults from Settings → Downloads.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Option</th>
+                <th>Choices</th>
+              </tr>
+              <tr>
+                <td><b>Mode</b></td>
+                <td>
+                  Video + audio, Video only, Audio only, Split A/V (separate
+                  files) or Subtitles only
+                </td>
+              </tr>
+              <tr>
+                <td><b>Video format</b></td>
+                <td>
+                  Auto, MP4, MOV or MKV. Auto saves MP4 at the best resolution,
+                  preferring MP4 and AAC streams so nothing is re-encoded.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Audio format</b></td>
+                <td>MP3 or WAV</td>
+              </tr>
+              <tr>
+                <td><b>Quality</b></td>
+                <td>
+                  Best available, or the resolutions the source actually has
+                </td>
+              </tr>
+              <tr>
+                <td><b>Audio track</b></td>
+                <td>
+                  Shown when the source has more than one, such as dubbed
+                  languages
+                </td>
+              </tr>
+              <tr>
+                <td><b>Subtitles</b></td>
+                <td>
+                  A language or all of them; embedded as the default, a
+                  selectable or a forced track; optionally saved beside the file
+                  too
+                </td>
+              </tr>
+              <tr>
+                <td><b>If the file exists</b></td>
+                <td>
+                  Keep both (rename the new file), replace it, or skip the
+                  download
+                </td>
+              </tr>
+              <tr>
+                <td><b>Trim clip</b></td>
+                <td>A start and end time, to download only that part</td>
+              </tr>
+            </table>
+          </div>
+          <p class="note">
+            Prism reports formats as they are. It can’t add subtitles a source
+            doesn’t have, and caption languages and labels depend on the site.
+          </p>
+        </section>
+
+        <section id="activity">
+          <h2>Activity</h2>
+          <p>
+            Activity is the queue. The number beside it in the sidebar counts
+            running jobs. Up to five run at once (Settings → Performance); the
+            rest wait their turn, and can be moved up or down.
+          </p>
+          <ul>
+            <li>
+              <b>Pause</b> and <b>Resume</b> keep what was already downloaded.
+            </li>
+            <li>
+              <b>Cancel</b> stops a job and cleans up its temporary files.
+            </li>
+            <li>
+              <b>Retry</b> runs a failed or cancelled job again. A site that
+              refuses the stream mid-download is retried with fresh links on its
+              own first.
+            </li>
+            <li>
+              <b>Play File</b> and <b>Reveal in Explorer</b> open a finished
+              download.
+            </li>
+          </ul>
+          <p>
+            Each job keeps its own diagnostics, so a failure says what went
+            wrong rather than just that it did.
+          </p>
+        </section>
+
+        <section id="library">
+          <h2>Library</h2>
+          <img
+            class="shot"
+            src="images/library.png"
+            alt="The Library, with search, sorting and filters"
+            loading="lazy"
+          />
+          <p>
+            The Library lists completed downloads and transcripts as rows.
+            Search by name, or by the text of a transcript; sort by newest,
+            oldest or largest; filter to video, audio or transcripts. Each row
+            can show details, open its folder, or go straight to transcription.
+          </p>
+          <h3>Missing files</h3>
+          <p>
+            When a file has been moved or deleted, the Library notices on
+            <b>Refresh</b>. By default it is marked missing, and
+            <b>Locate file</b> points it at its new place. Settings → Library
+            can ask instead, or remove missing items automatically. A drive that
+            is unplugged or a folder Prism can’t read is never removed.
+          </p>
+        </section>
+
+        <section id="media-tools">
+          <h2>Media Tools</h2>
+          <img
+            class="shot"
+            src="images/media-tools.png"
+            alt="Media Tools, in Remux mode"
+            loading="lazy"
+          />
+          <p>
+            Drop one or more files on the page, or choose them. FFprobe inspects
+            each in the background and shows its streams. Then pick one of two
+            modes:
+          </p>
+          <h3>Remux: fast and lossless</h3>
+          <p>
+            Copies video and audio into another container without re-encoding,
+            so it takes seconds and loses nothing. Metadata, chapters and every
+            track are kept unless you turn them off under
+            <b>Fine-tune the output</b>.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Container</th>
+                <th>Use it for</th>
+              </tr>
+              <tr>
+                <td>Auto</td>
+                <td>
+                  Recommended. Keeps the source’s structure where the streams
+                  allow.
+                </td>
+              </tr>
+              <tr>
+                <td>MKV</td>
+                <td>
+                  The most flexible; best for many audio and subtitle tracks.
+                </td>
+              </tr>
+              <tr>
+                <td>MP4</td>
+                <td>The widest device support; fewer track types.</td>
+              </tr>
+              <tr>
+                <td>MOV</td>
+                <td>Editing software; fewer track types.</td>
+              </tr>
+              <tr>
+                <td>WebM</td>
+                <td>Web playback: VP8, VP9 or AV1 with Opus or Vorbis.</td>
+              </tr>
+              <tr>
+                <td>M4A</td>
+                <td>Audio only: AAC, MP3 or ALAC.</td>
+              </tr>
+            </table>
+          </div>
+          <h3>Convert: re-encodes</h3>
+          <p>
+            Encodes new video and audio, for a device or editor that can’t play
+            the source as it is. Choose the codec (H.264, H.265, AV1, VP9, or
+            copy the stream) and the container. With
+            <b>Hardware acceleration</b> on Auto, Prism uses the GPU encoder
+            when there is one: NVENC, Quick Sync or AMF. Turn it off if a
+            conversion fails or looks wrong.
+          </p>
+          <p>
+            Dropping media anywhere in the window offers Remux, Convert or
+            Transcribe.
+          </p>
+        </section>
+
+        <section id="transcription">
+          <h2>Transcription</h2>
+          <img
+            class="shot"
+            src="images/transcription.png"
+            alt="Local Transcription"
+            loading="lazy"
+          />
+          <p>
+            Prism transcribes with Whisper, running on your PC. Install a model
+            once from the Transcript page; it is downloaded from Hugging Face
+            and checked against a pinned checksum. After that, transcription
+            works offline.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Model</th>
+                <th>Download</th>
+                <th>Memory</th>
+                <th>Good for</th>
+              </tr>
+              <tr>
+                <td>Tiny</td>
+                <td>75 MB</td>
+                <td>~1 GB</td>
+                <td>Speed over accuracy</td>
+              </tr>
+              <tr>
+                <td>Base</td>
+                <td>142 MB</td>
+                <td>~1 GB</td>
+                <td>The recommended balance</td>
+              </tr>
+              <tr>
+                <td>Base English</td>
+                <td>142 MB</td>
+                <td>~1 GB</td>
+                <td>English only, faster</td>
+              </tr>
+              <tr>
+                <td>Small</td>
+                <td>466 MB</td>
+                <td>~2 GB</td>
+                <td>Better accuracy</td>
+              </tr>
+              <tr>
+                <td>Medium</td>
+                <td>1.5 GB</td>
+                <td>~5 GB</td>
+                <td>Higher accuracy, slower</td>
+              </tr>
+              <tr>
+                <td>Large Turbo</td>
+                <td>1.5 GB</td>
+                <td>~6 GB</td>
+                <td>The best quality, still quick</td>
+              </tr>
+            </table>
+          </div>
+          <ol>
+            <li>Choose a video or audio file, or drop one on the window.</li>
+            <li>
+              Optionally drag across the waveform to
+              <b>transcribe a selection</b> instead of the whole file.
+            </li>
+            <li>
+              Pick a format: <b>TXT</b> (plain text), <b>SRT</b> or
+              <b>VTT</b> (subtitles) or <b>JSON</b> (timestamps).
+            </li>
+            <li>
+              Leave the language on Auto detect, or set it.
+              <b>Translate to English</b> transcribes into English from any
+              language.
+            </li>
+            <li>
+              Start. The transcript is saved beside the source file unless you
+              turn that off.
+            </li>
+          </ol>
+          <h3>GPU</h3>
+          <p>
+            On an NVIDIA GPU, install the GPU runtime from the model manager
+            (the chip icon on the Transcript page). With Settings →
+            Transcription → <b>Whisper runtime</b> on Auto, Prism then uses it,
+            and falls back to the CPU otherwise.
+          </p>
+        </section>
+
+        <section id="cookies">
+          <h2>Signed-in media</h2>
+          <p>
+            Age-restricted, members-only and private media need the cookies of
+            an account that can watch it. Settings → Downloads → <b>Cookies</b>:
+          </p>
+          <ul>
+            <li>
+              <b>Use Firefox cookies</b> reads them from Firefox, where you are
+              signed in.
+            </li>
+            <li>
+              <b>Use a cookies.txt file</b> takes a file exported with a browser
+              extension.
+            </li>
+          </ul>
+          <p>
+            Chrome and Edge can’t be used: on Windows they encrypt their cookies
+            for themselves. Cookies are read by yt-dlp on your PC and sent only
+            to the site being downloaded from; Prism stores the file’s path,
+            never the cookies. Never share a cookies file.
+          </p>
+          <p class="note">
+            Prism does not bypass DRM. Media protected by DRM will not download.
+          </p>
+        </section>
+
+        <section id="settings">
+          <h2>Settings</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <td><b>Downloads</b></td>
+                <td>
+                  Download location, default mode, audio format and quality,
+                  cookies, a speed limit such as <code>5M</code> or
+                  <code>500K</code>, and a slower limit for a daily window, such
+                  as 22:00 to 06:00.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Performance</b></td>
+                <td>
+                  Simultaneous downloads (1–5), concurrent fragments (1–16),
+                  retries, low-resource mode for older PCs, and
+                  <b>Optimize for this device</b>.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Media Tools</b></td>
+                <td>
+                  Default mode and remux container; keep metadata, chapters and
+                  all tracks; hardware acceleration.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Library</b></td>
+                <td>
+                  What happens to missing files, and a button to clean confirmed
+                  missing items.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Transcription</b></td>
+                <td>
+                  Default model, runtime, language and format; save beside the
+                  source; CPU threads; install models; open the model folder.
+                </td>
+              </tr>
+              <tr>
+                <td><b>Application</b></td>
+                <td>Theme, and watching the clipboard for links.</td>
+              </tr>
+              <tr>
+                <td><b>Advanced</b></td>
+                <td>
+                  The Prism and yt-dlp versions, weekly yt-dlp updates, and
+                  Check for updates.
+                </td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section id="shortcuts">
+          <h2>Shortcuts</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Keys</th>
+                <th>Does</th>
+              </tr>
+              <tr>
+                <td><code>Ctrl+K</code></td>
+                <td>
+                  Opens the command palette: new download, Activity, Library,
+                  convert or transcribe a file, Settings
+                </td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+,</code></td>
+                <td>Opens Settings</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl+V</code></td>
+                <td>On the Download page, pastes links from the clipboard</td>
+              </tr>
+              <tr>
+                <td><code>Enter</code></td>
+                <td>On the Download page, adds the links to the queue</td>
+              </tr>
+              <tr>
+                <td><code>Esc</code></td>
+                <td>Closes a drawer or dialog</td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section id="files">
+          <h2>Where files live</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>What</th>
+                <th>Where</th>
+              </tr>
+              <tr>
+                <td>Downloads</td>
+                <td>
+                  The download location, your Downloads folder unless you change
+                  it
+                </td>
+              </tr>
+              <tr>
+                <td>Transcripts</td>
+                <td>Beside the source file, or where you choose</td>
+              </tr>
+              <tr>
+                <td>Settings, history, thumbnails</td>
+                <td><code>%APPDATA%\Prism</code></td>
+              </tr>
+              <tr>
+                <td>Whisper models</td>
+                <td><code>%APPDATA%\Prism\models\whisper</code></td>
+              </tr>
+            </table>
+          </div>
+          <p>
+            Uninstalling Prism removes the app only. Settings, history,
+            transcripts, downloads and models are left in place, so a reinstall
+            picks up where you were. Delete <code>%APPDATA%\Prism</code>
+            yourself to remove everything.
+          </p>
+        </section>
+
+        <section id="updates">
+          <h2>Updates</h2>
+          <p>
+            Prism checks GitHub Releases for a new version when it starts and
+            every 4 hours, downloads it in the background and shows
+            <b>Restart now</b> when it is ready. Settings → Advanced →
+            <b>Check for updates</b> checks right away.
+          </p>
+          <p>
+            yt-dlp updates on its own once a week, because sites change faster
+            than Prism releases. Each update is checked against yt-dlp’s
+            published checksums, and a failed one never replaces the working
+            copy. Turn it off, or check by hand, under Settings → Advanced.
+          </p>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <h3>Windows won’t run the installer</h3>
+          <p>
+            The alpha isn’t code-signed. Choose <b>More info</b>, then
+            <b>Run anyway</b>, after checking the file against
+            <code>SHA256SUMS-windows.txt</code>.
+          </p>
+          <h3>A site won’t download</h3>
+          <p>
+            Press <b>Check yt-dlp</b> under Settings → Advanced and retry; sites
+            change and yt-dlp follows. If the media needs a sign-in, set up
+            <a href="#cookies">cookies</a>.
+          </p>
+          <h3>
+            “Sign in to confirm you’re not a bot”, or age-restricted videos
+          </h3>
+          <p>
+            The site wants an account. Use
+            <a href="#cookies">Firefox cookies or a cookies.txt file</a>.
+          </p>
+          <h3>The file won’t play on my TV or in my editor</h3>
+          <p>
+            Remux it to MP4 in <a href="#media-tools">Media Tools</a>. If the
+            codec itself isn’t supported, Convert to H.264 MP4.
+          </p>
+          <h3>A conversion fails or looks wrong</h3>
+          <p>
+            Set Settings → Media Tools → <b>Hardware acceleration</b> to Off and
+            try again.
+          </p>
+          <h3>Transcription is slow</h3>
+          <p>
+            Use a smaller model, transcribe a selection, or install the GPU
+            runtime on an NVIDIA GPU.
+          </p>
+          <h3>Downloads slow the PC down</h3>
+          <p>
+            Lower simultaneous downloads and fragments, or turn on
+            <b>Low-resource mode</b>, under Settings → Performance.
+          </p>
+          <h3>Something else</h3>
+          <p>
+            Open an issue on
+            <a href="https://github.com/clivingston33/prism/issues">GitHub</a>
+            with the job’s diagnostics. Remove cookies, private links and
+            personal paths first. Report security problems privately, as the
+            <a
+              href="https://github.com/clivingston33/prism/blob/main/SECURITY.md"
+              >security policy</a
+            >
+            says.
+          </p>
+        </section>
+      </main>
+    </div>
+    <footer class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="brand" href="./"><span class="logo"></span>Prism</a>
+          <p>
+            A private Windows workspace for downloading, shaping, organizing and
+            transcribing media.
+          </p>
+        </div>
+        <div>
+          <b>Prism</b>
+          <a href="download.html">Download</a>
+          <a href="docs.html">Docs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="compare.html">Compare</a>
+        </div>
+        <div>
+          <b>Guides</b>
+          <a href="docs.html#downloading">Downloading</a>
+          <a href="docs.html#media-tools">Remux and convert</a>
+          <a href="docs.html#transcription">Transcription</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/clivingston33/prism">Source on GitHub</a>
+          <a href="https://github.com/clivingston33/prism/releases">Releases</a>
+          <a href="https://github.com/clivingston33/prism/issues"
+            >Report a problem</a
+          >
+          <a href="https://github.com/clivingston33/prism/blob/main/LICENSE"
+            >License</a
+          >
+        </div>
+      </div>
+      <p class="legal">
+        <span>© 2024–2026 clivingston33</span
+        ><span>Free software under the MIT license</span>
+      </p>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

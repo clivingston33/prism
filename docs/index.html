@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Prism: private, open-source media downloader, converter and transcriber
+      for Windows
+    </title>
+    <meta
+      name="description"
+      content="Prism is a free, open-source Windows app for downloading, remuxing, converting, organizing and transcribing media. yt-dlp, FFmpeg and Whisper run locally on your PC."
+    />
+    <link rel="canonical" href="https://clivingston33.github.io/prism/" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta
+      property="og:title"
+      content="Prism: private media downloader, converter and transcriber"
+    />
+    <meta
+      property="og:description"
+      content="Download, remux, convert, organize and transcribe media in one Windows app. Free and open source; nothing leaves your PC."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://clivingston33.github.io/prism/" />
+    <meta
+      property="og:image"
+      content="https://clivingston33.github.io/prism/images/media-tools.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <!-- For search engines and AI assistants: what Prism is, and the questions answered further down. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Prism",
+            "description": "A free, open-source Windows desktop app for downloading media with yt-dlp, remuxing and converting it with FFmpeg, keeping a searchable library of completed downloads, and transcribing audio locally with whisper.cpp. Nothing is uploaded and there is no telemetry.",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Media downloader, video converter, transcription",
+            "operatingSystem": "Windows 10, Windows 11 (x64)",
+            "url": "https://clivingston33.github.io/prism/",
+            "downloadUrl": "https://clivingston33.github.io/prism/download.html",
+            "screenshot": "https://clivingston33.github.io/prism/images/download.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "codeRepository": "https://github.com/clivingston33/prism",
+            "author": { "@type": "Person", "name": "clivingston33" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Prism?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prism is a free, open-source Windows app that brings a download manager, a remuxer, a converter, a media library and a local transcription tool together. It runs yt-dlp, FFmpeg, FFprobe and whisper.cpp on your own PC."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Prism free and open source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Prism is free, with no account, subscription or paid tier. The source is on GitHub under the MIT license."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which sites can Prism download from?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prism uses yt-dlp's extractors, so YouTube, TikTok, X/Twitter, Instagram, direct media links and many other sites work when yt-dlp supports them. Site behaviour can change, and Prism does not bypass DRM."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Prism download videos that need me to sign in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, for media your own account can watch. Set Settings, Cookies to Firefox or to a cookies.txt file. Chrome and Edge cookies cannot be read on Windows. Prism never stores cookie values."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is transcription private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Prism transcribes with a Whisper model that runs on your CPU or NVIDIA GPU. After the model is downloaded once, no audio or text leaves your PC."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Windows warn about the installer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The alpha installer is not code-signed, so SmartScreen may warn or block it. Each release publishes SHA-256 checksums so you can verify the file before running it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Prism run on macOS or Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not yet. The alpha is for Windows 10 and 11 on x64 only."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="./"><span class="logo"></span>Prism</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="compare.html">Compare</a>
+      <a
+        class="gh"
+        href="https://github.com/clivingston33/prism"
+        aria-label="Star Prism on GitHub"
+        ><span class="swap"
+          ><span class="mark"></span><span class="icon star"></span
+          ><span class="icon star spark"></span></span
+        ><span data-stars></span
+      ></a>
+    </header>
+
+    <div class="wrap">
+      <section class="hero">
+        <h1>Every media tool, on your own PC</h1>
+        <p>
+          Prism is a free, open-source Windows app for downloading, remuxing,
+          converting, organizing and transcribing media. yt-dlp, FFmpeg and
+          Whisper run locally, and your files never leave your computer.
+        </p>
+        <div class="buttons">
+          <a class="button slide" href="download.html"
+            ><span class="icon down"></span>Download<span
+              class="icon arrow"
+            ></span
+          ></a>
+          <a class="button quiet" href="docs.html">Read the Docs</a>
+          <a class="button quiet" href="https://github.com/clivingston33/prism"
+            >View the Source</a
+          >
+        </div>
+        <small
+          >Free and open source. Windows 10 and 11, x64. Public alpha.</small
+        >
+        <img
+          class="shot"
+          src="images/download.png"
+          alt="The Download page: a single box to paste a link, and Add to Queue"
+        />
+      </section>
+
+      <section class="band">
+        <h2>Everything in one place</h2>
+        <div class="features">
+          <div>
+            <b>Paste a link, get the file</b>
+            <p>
+              YouTube, TikTok, X, Instagram, direct media links and whatever
+              else yt-dlp can read. Paste several at once.
+            </p>
+          </div>
+          <div>
+            <b>Choose what you keep</b>
+            <p>
+              Quality up to 2160p, MP4, MOV or MKV, MP3 or WAV, audio tracks,
+              subtitles, and a trimmed clip instead of the whole thing.
+            </p>
+          </div>
+          <div>
+            <b>Lossless remux</b>
+            <p>
+              Change the container without re-encoding. Metadata, chapters and
+              every track come along.
+            </p>
+          </div>
+          <div>
+            <b>Convert when you need to</b>
+            <p>
+              H.264, H.265, AV1 or VP9, on the GPU with NVENC, Quick Sync or AMF
+              when your PC has one.
+            </p>
+          </div>
+          <div>
+            <b>Local transcription</b>
+            <p>
+              Whisper on your CPU or NVIDIA GPU, to TXT, SRT, VTT or JSON.
+              Translate to English on the way.
+            </p>
+          </div>
+          <div>
+            <b>Downloads that recover</b>
+            <p>
+              Pause, resume and retry. Disk space is checked first, conflicts
+              are handled, and each job keeps its diagnostics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>A closer look</h2>
+        <div class="tour">
+          <div>
+            <h3>Remux or convert, in batches</h3>
+            <p>
+              Drop in one file or a whole batch. FFprobe inspects each in the
+              background, and
+              <b>Auto</b> picks the container that keeps the source intact.
+              Switch to Convert only when a device or editor needs something the
+              source isn’t.
+            </p>
+          </div>
+          <img
+            class="shot"
+            src="images/media-tools.png"
+            alt="Media Tools, with a drop area for files and the lossless remux containers"
+            loading="lazy"
+          />
+        </div>
+        <div class="tour">
+          <div>
+            <h3>Transcripts that stay with you</h3>
+            <p>
+              Install a Whisper model once, from Tiny to Large Turbo. Pick a
+              file, or just part of its waveform, and save the transcript beside
+              it as plain text, subtitles or timestamped JSON.
+            </p>
+          </div>
+          <img
+            class="shot"
+            src="images/transcription.png"
+            alt="Local Transcription, with a drop area, the four transcript formats, language and model"
+            loading="lazy"
+          />
+        </div>
+        <div class="tour">
+          <div>
+            <h3>A library you can search</h3>
+            <p>
+              Finished downloads land in rows, not a wall of thumbnails. Filter
+              by video, audio or transcripts, search by name or by what was
+              said, and find files that moved.
+            </p>
+          </div>
+          <img
+            class="shot"
+            src="images/library.png"
+            alt="The Library, with search, sorting and filters for video, audio and transcripts"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>One app, four jobs</h2>
+        <p>
+          Prism replaces a handful of command lines and single-purpose tools.
+          Each page does one thing, and a file dropped anywhere in the window
+          asks where it should go.
+        </p>
+        <div class="table">
+          <table>
+            <tr>
+              <th>You want</th>
+              <th>Use</th>
+              <th>Needs</th>
+            </tr>
+            <tr>
+              <td>A video, a song or a clip from a site</td>
+              <td><a href="docs.html#downloading">Download</a></td>
+              <td>The link</td>
+            </tr>
+            <tr>
+              <td>A file that plays on your TV, phone or editor</td>
+              <td><a href="docs.html#media-tools">Media Tools</a></td>
+              <td>The file</td>
+            </tr>
+            <tr>
+              <td>Subtitles or a transcript of a recording</td>
+              <td><a href="docs.html#transcription">Transcription</a></td>
+              <td>A Whisper model, 75 MB and up</td>
+            </tr>
+            <tr>
+              <td>Something you downloaded last month</td>
+              <td><a href="docs.html#library">Library</a></td>
+              <td>Nothing</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <h2>Questions</h2>
+        <div class="faq">
+          <div>
+            <h3>What is Prism?</h3>
+            <p>
+              A free, open-source Windows app that brings a download manager, a
+              remuxer, a converter, a media library and a local transcription
+              tool together. It runs yt-dlp, FFmpeg, FFprobe and whisper.cpp on
+              your own PC.
+            </p>
+          </div>
+          <div>
+            <h3>Is Prism free and open source?</h3>
+            <p>
+              Yes. There is no account, subscription or paid tier. The source is
+              on
+              <a href="https://github.com/clivingston33/prism">GitHub</a> under
+              the MIT license.
+            </p>
+          </div>
+          <div>
+            <h3>Which sites can it download from?</h3>
+            <p>
+              Prism uses yt-dlp’s extractors, so YouTube, TikTok, X/Twitter,
+              Instagram, direct media links and many other sites work when
+              yt-dlp supports them. Sites change, and yt-dlp updates itself
+              weekly to keep up. Prism does not bypass DRM.
+            </p>
+          </div>
+          <div>
+            <h3>Can it download videos that need me to sign in?</h3>
+            <p>
+              Yes, for media your own account can watch. Set Settings → Cookies
+              to Firefox or to a cookies.txt file. Chrome and Edge cookies can’t
+              be read on Windows.
+              <a href="docs.html#cookies">More on cookies.</a>
+            </p>
+          </div>
+          <div>
+            <h3>Is transcription private?</h3>
+            <p>
+              Yes. The Whisper model runs on your CPU or NVIDIA GPU. After it is
+              downloaded once, no audio or text leaves your PC.
+            </p>
+          </div>
+          <div>
+            <h3>Why does Windows warn about the installer?</h3>
+            <p>
+              The alpha isn’t code-signed, so SmartScreen may warn or block it.
+              Every release publishes SHA-256 checksums so you can
+              <a href="download.html#verify">check the file</a> first.
+            </p>
+          </div>
+          <div>
+            <h3>Does it run on macOS or Linux?</h3>
+            <p>Not yet. The alpha is for Windows 10 and 11 on x64.</p>
+          </div>
+          <div>
+            <h3>
+              How is it different from yt-dlp, HandBrake or 4K Video Downloader?
+            </h3>
+            <p>
+              Prism puts downloading, remuxing, converting and transcribing in
+              one app, locally and for free.
+              <a href="compare.html">See the comparison.</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>Yours to keep</h2>
+        <div class="features">
+          <div>
+            <b>Your files stay where you put them</b>
+            <p>
+              Downloads and transcripts go to the folders you choose.
+              Uninstalling never deletes them, or your models.
+            </p>
+          </div>
+          <div>
+            <b>Nothing phones home</b>
+            <p>
+              No analytics, no telemetry, no cloud transcription. Prism talks
+              only to the sites you download from, GitHub for updates, and
+              Hugging Face for the models you install.
+              <a href="privacy.html">Privacy</a>
+            </p>
+          </div>
+          <div>
+            <b>Open source</b>
+            <p>
+              The whole thing is on
+              <a href="https://github.com/clivingston33/prism">GitHub</a> under
+              the MIT license.
+            </p>
+          </div>
+        </div>
+        <div class="buttons">
+          <a class="button slide" href="download.html"
+            ><span class="icon down"></span>Download<span
+              class="icon arrow"
+            ></span
+          ></a>
+          <a class="button quiet" href="docs.html">Read the Docs</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="brand" href="./"><span class="logo"></span>Prism</a>
+          <p>
+            A private Windows workspace for downloading, shaping, organizing and
+            transcribing media.
+          </p>
+        </div>
+        <div>
+          <b>Prism</b>
+          <a href="download.html">Download</a>
+          <a href="docs.html">Docs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="compare.html">Compare</a>
+        </div>
+        <div>
+          <b>Guides</b>
+          <a href="docs.html#downloading">Downloading</a>
+          <a href="docs.html#media-tools">Remux and convert</a>
+          <a href="docs.html#transcription">Transcription</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/clivingston33/prism">Source on GitHub</a>
+          <a href="https://github.com/clivingston33/prism/releases">Releases</a>
+          <a href="https://github.com/clivingston33/prism/issues"
+            >Report a problem</a
+          >
+          <a href="https://github.com/clivingston33/prism/blob/main/LICENSE"
+            >License</a
+          >
+        </div>
+      </div>
+      <p class="legal">
+        <span>© 2024–2026 clivingston33</span
+        ><span>Free software under the MIT license</span>
+      </p>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>

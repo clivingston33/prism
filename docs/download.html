@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download Prism for Windows</title>
+    <meta
+      name="description"
+      content="Download Prism, the free open-source media downloader, converter and transcriber for Windows 10 and 11, and verify the installer's checksum."
+    />
+    <link
+      rel="canonical"
+      href="https://clivingston33.github.io/prism/download.html"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="./"><span class="logo"></span>Prism</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html" aria-current="page">Download</a>
+      <a href="compare.html">Compare</a>
+      <a
+        class="gh"
+        href="https://github.com/clivingston33/prism"
+        aria-label="Star Prism on GitHub"
+        ><span class="swap"
+          ><span class="mark"></span><span class="icon star"></span
+          ><span class="icon star spark"></span></span
+        ><span data-stars></span
+      ></a>
+    </header>
+
+    <main class="wrap text">
+      <h1>Download</h1>
+      <p>Prism is free. The installer is on the latest release on GitHub.</p>
+      <div class="buttons">
+        <a
+          class="button slide"
+          href="https://github.com/clivingston33/prism/releases/latest"
+          ><span class="icon down"></span>Get the Latest Release<span
+            class="icon arrow"
+          ></span
+        ></a>
+      </div>
+
+      <h2>Which file?</h2>
+      <div class="table">
+        <table>
+          <tr>
+            <th>File</th>
+            <th>What it is</th>
+          </tr>
+          <tr>
+            <td><code>Prism-Setup-….exe</code></td>
+            <td>
+              The installer, for Windows 10 and 11 on x64. This is the one you
+              want.
+            </td>
+          </tr>
+          <tr>
+            <td><code>SHA256SUMS-windows.txt</code></td>
+            <td>
+              The SHA-256 checksum of each file, to check the installer before
+              you run it.
+            </td>
+          </tr>
+          <tr>
+            <td><code>SIGNING-STATUS.txt</code></td>
+            <td>
+              Whether the release is code-signed. During the alpha, it isn’t.
+            </td>
+          </tr>
+          <tr>
+            <td><code>latest.yml</code>, <code>….blockmap</code></td>
+            <td>For Prism’s own updater. You don’t need them.</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        yt-dlp, FFmpeg, FFprobe and whisper.cpp are inside the installer.
+        Whisper models are not: install the ones you want from the app.
+      </p>
+
+      <h2 id="verify">Check the file</h2>
+      <p>
+        Download <code>SHA256SUMS-windows.txt</code> beside the installer, then
+        in PowerShell, in that folder:
+      </p>
+      <pre>
+Get-FileHash .\Prism-Setup-*.exe
+Get-Content .\SHA256SUMS-windows.txt</pre>
+      <p>
+        The hash from the first command should match the line for the installer
+        in the second.
+      </p>
+
+      <h2>The first time you open it</h2>
+      <p>
+        The alpha isn’t code-signed, so on “Windows protected your PC” choose
+        <b>More info</b>, then <b>Run anyway</b>. After that, Prism updates
+        itself: it downloads new versions in the background and asks you to
+        restart.
+      </p>
+
+      <h2>macOS, Linux and ARM</h2>
+      <p>
+        Not in the alpha. Prism runs on Windows 10 and 11, x64. Follow the
+        <a href="https://github.com/clivingston33/prism">repository</a> for
+        news.
+      </p>
+
+      <h2>Build it yourself</h2>
+      <p>
+        You need Node 22.12 or newer, npm 11, and the Windows native resources.
+      </p>
+      <pre>
+git clone https://github.com/clivingston33/prism
+cd prism
+npm ci
+npm run prepare:resources:win
+npm run build:win</pre>
+      <p>
+        The installer lands in <code>dist</code>.
+        <code>npm run dev</code> starts the app without packaging it. The
+        <a href="https://github.com/clivingston33/prism#development">README</a>
+        has the rest.
+      </p>
+    </main>
+
+    <footer class="wrap">
+      <div class="foot">
+        <div class="about">
+          <a class="brand" href="./"><span class="logo"></span>Prism</a>
+          <p>
+            A private Windows workspace for downloading, shaping, organizing and
+            transcribing media.
+          </p>
+        </div>
+        <div>
+          <b>Prism</b>
+          <a href="download.html">Download</a>
+          <a href="docs.html">Docs</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="compare.html">Compare</a>
+        </div>
+        <div>
+          <b>Guides</b>
+          <a href="docs.html#downloading">Downloading</a>
+          <a href="docs.html#media-tools">Remux and convert</a>
+          <a href="docs.html#transcription">Transcription</a>
+          <a href="docs.html#troubleshooting">Troubleshooting</a>
+        </div>
+        <div>
+          <b>Project</b>
+          <a href="https://github.com/clivingston33/prism">Source on GitHub</a>
+          <a href="https://github.com/clivingston33/prism/releases">Releases</a>
+          <a href="https://github.com/clivingston33/prism/issues"
+            >Report a problem</a
+          >
+          <a href="https://github.com/clivingston33/prism/blob/main/LICENSE"
+            >License</a
+          >
+        </div>
+      </div>
+      <p class="legal">
+        <span>© 2024–2026 clivingston33</span
+        ><span>Free software under the MIT license</span>
+      </p>
+    </footer>
+    <script src="site.js"></script>
+  </body>
+</html>
